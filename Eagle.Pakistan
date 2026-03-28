@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Eagle Pakistan - Complete MLM System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #006400, #00a86b);
+            min-height: 100vh;
+        }
+
+        /* Card Style */
+        .auth-card {
+            background: white;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .company-header {
+            background: #1e2f3e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-bottom: 4px solid #27ae60;
+        }
+
+        .form-container {
+            padding: 30px 25px 35px;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            color: #1e3c2c;
+            margin-bottom: 20px;
+        }
+
+        .fee-box {
+            background: #f0f7f0;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 0.95rem;
+        }
+
+        button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #1e8a4c;
+            transform: translateY(-2px);
+        }
+
+        .switch-link {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .switch-link a {
+            color: #27ae60;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .error-msg, .success-msg {
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .error-msg { background: #fee; color: #d9534f; display: none; }
+        .success-msg { background: #e8f5e9; color: #2e7d32; }
+
+        /* Dashboard Styles */
+        .dashboard-container {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #edf2f9 0%, #d9e2ef 100%);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 6px 18px rgba(0,20,40,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .menu-btn {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            font-size: 26px;
+            cursor: pointer;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-btn:hover { background: #f1c40f; color: #1e3c72; }
+
+        .navbar h3 { font-size: 1.7rem; margin: 0; }
+
+        .sidebar {
+            position: fixed;
+            left: -300px;
+            top: 0;
+            width: 280px;
+            height: 100%;
+            background: linear-gradient(180deg, #0b2a4a 0%, #1b4a7a 100%);
+            transition: left 0.3s;
+            z-index: 1100;
+            padding: 30px 0 20px 0;
+            overflow-y: auto;
+        }
+
+        .sidebar.active { left: 0; }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 28px;
+            color: #eef5ff;
+            text-decoration: none;
+            font-weight: 550;
+            font-size: 1.15rem;
+            border-bottom: 1px solid #3c6690;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover {
+            background: #2f6396;
+            color: #ffd966;
+            padding-left: 35px;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 20, 30, 0.5);
+            backdrop-filter: blur(3px);
+            top: 0;
+            left: 0;
+            z-index: 1050;
+        }
+
+        .overlay.active { display: block; }
+
+        .container {
+            padding: 30px 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Notice Board */
+        .notice-board {
+            background: linear-gradient(135deg, #ff9800, #f44336);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .notice-board h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .notice-board p {
+            font-size: 1.1rem;
+        }
+
+        .notice-board a {
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .notice-board a:hover { text-decoration: underline; }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-bottom: 4px solid #27ae60;
+        }
+
+        .dashboard-card h2 { color: #1e3c72; font-size: 2rem; margin-top: 10px; }
+
+        /* Membership Links Section */
+        .links-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .links-section h3 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .link-box {
+            background: #f0f7f0;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .link-box input {
+            flex: 1;
+            margin: 0;
+            background: white;
+        }
+
+        .copy-btn {
+            background: #27ae60;
+            padding: 10px 20px;
+            width: auto;
+            margin: 0;
+        }
+
+        .commission-badge {
+            background: #ff9800;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* Team Tree */
+        .tree-wrapper {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+
+        .tree-node {
+            background: linear-gradient(135deg, #256fb3, #16416b);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 10px;
+            display: inline-block;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .tree-children {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+            padding-left: 20px;
+            border-left: 2px solid #27ae60;
+        }
+
+        .member-links {
+            margin-top: 10px;
+            font-size: 0.8rem;
+        }
+
+        .member-links button {
+            background: #2ecc71;
+            padding: 5px 10px;
+            font-size: 0.7rem;
+            margin: 3px;
+            width: auto;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+        }
+
+        .field {
+            margin-bottom: 15px;
+        }
+
+        .field label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .view-box {
+            background: #eaf2fb;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .center-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="appRoot"></div>
+
+    <script>
+        // ==================== STORAGE ====================
+        const STORAGE_KEY = 'eagle_users';
+        const CURRENT_USER_KEY = 'eagle_current_user';
+        
+        // Default Admin
+        const DEFAULT_USER = {
+            id: 'admin',
+            email: 'lagharihizbullah2@gmail.com',
+            password: '123456',
+            name: 'Hizbullah Laghari',
+            accountType: 'EasyPaisa',
+            accountName: 'Hizbullah Laghari',
+            accountNumber: '0309-3103828',
+            phone: '0309-3103828',
+            registeredAt: new Date().toISOString(),
+            sponsorId: null,
+            leftLink: 'eaglepakistanleft',
+            rightLink: 'eaglepakistanright',
+            leftMemberId: null,
+            rightMemberId: null,
+            totalEarnings: 5000,
+            withdrawnAmount: 0,
+            directCommission: 0,
+            pairCommission: 0,
+            isActive: true
+        };
+        
+        function initStorage() {
+            if (!localStorage.getItem(STORAGE_KEY)) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify([DEFAULT_USER]));
+            }
+        }
+        
+        function getUsers() {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        }
+        
+        function saveUsers(users) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+        }
+        
+        function getCurrentUser() {
+            const userStr = localStorage.getItem(CURRENT_USER_KEY);
+            return userStr ? JSON.parse(userStr) : null;
+        }
+        
+        function setCurrentUser(user) {
+            localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
+        }
+        
+        // Register new user with sponsor
+        function registerUser(userData, sponsorLink) {
+            const users = getUsers();
+            
+            // Find sponsor by link
+            let sponsor = null;
+            if (sponsorLink) {
+                sponsor = users.find(u => u.leftLink === sponsorLink || u.rightLink === sponsorLink);
+            }
+            
+            if (users.find(u => u.email === userData.email)) {
+                return { success: false, message: 'Email already registered!' };
+            }
+            
+            const newUser = {
+                id: Date.now().toString(),
+                ...userData,
+                sponsorId: sponsor ? sponsor.id : null,
+                leftLink: `${userData.name.replace(/\s/g, '')}left${Date.now()}`,
+                rightLink: `${userData.name.replace(/\s/g, '')}right${Date.now()}`,
+                leftMemberId: null,
+                rightMemberId: null,
+                totalEarnings: 0,
+                withdrawnAmount: 0,
+                directCommission: 0,
+                pairCommission: 0,
+                isActive: true,
+                registeredAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            
+            // Add to sponsor's team and give commission
+            if (sponsor) {
+                const updatedUsers = [...users];
+                const sponsorIndex = updatedUsers.findIndex(u => u.id === sponsor.id);
+                
+                // Add to left or right
+                if (!sponsor.leftMemberId) {
+                    updatedUsers[sponsorIndex].leftMemberId = newUser.id;
+                } else if (!sponsor.rightMemberId) {
+                    updatedUsers[sponsorIndex].rightMemberId = newUser.id;
+                } else {
+                    return { success: false, message: 'Sponsor team is full!' };
+                }
+                
+                // Direct Commission: 150
+                updatedUsers[sponsorIndex].directCommission += 150;
+                updatedUsers[sponsorIndex].totalEarnings += 150;
+                
+                // Check for pair commission (if both sides have members)
+                if (updatedUsers[sponsorIndex].leftMemberId && updatedUsers[sponsorIndex].rightMemberId) {
+                    updatedUsers[sponsorIndex].pairCommission += 50;
+                    updatedUsers[sponsorIndex].totalEarnings += 50;
+                }
+                
+                saveUsers(updatedUsers);
+            } else {
+                saveUsers(users);
+            }
+            
+            return { success: true, message: 'Registration successful!' };
+        }
+        
+        function loginUser(email, password) {
+            const users = getUsers();
+            const user = users.find(u => u.email === email && u.password === password);
+            if (user) {
+                setCurrentUser(user);
+                return { success: true, user: user };
+            }
+            return { success: false, message: 'Wrong Email or Password!' };
+        }
+        
+        function logout() {
+            localStorage.removeItem(CURRENT_USER_KEY);
+            showLoginPage();
+        }
+        
+        function updatePassword(currentUser, oldPassword, newPassword) {
+            const users = getUsers();
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            
+            if (users[userIndex].password !== oldPassword) {
+                return { success: false, message: 'Current password is incorrect!' };
+            }
+            
+            users[userIndex].password = newPassword;
+            saveUsers(users);
+            setCurrentUser(users[userIndex]);
+            return { success: true, message: 'Password changed successfully!' };
+        }
+        
+        function withdrawRequest(user, amount) {
+            const users = getUsers();
+            const userIndex = users.findIndex(u => u.id === user.id);
+            
+            let tax = 0;
+            if (amount <= 500) tax = amount * 0.10;
+            else if (amount <= 1000) tax = amount * 0.05;
+            
+            const netAmount = amount - tax;
+            
+            if (users[userIndex].totalEarnings < amount) {
+                return { success: false, message: 'Insufficient balance!' };
+            }
+            
+            users[userIndex].totalEarnings -= amount;
+            users[userIndex].withdrawnAmount += netAmount;
+            saveUsers(users);
+            setCurrentUser(users[userIndex]);
+            
+            return { success: true, message: `Withdrawal of Rs. ${netAmount} (Tax: ${tax}) sent successfully!` };
+        }
+        
+        function getUserTeam(userId, allUsers) {
+            const user = allUsers.find(u => u.id === userId);
+            if (!user) return null;
+            
+            const leftMember = user.leftMemberId ? allUsers.find(u => u.id === user.leftMemberId) : null;
+            const rightMember = user.rightMemberId ? allUsers.find(u => u.id === user.rightMemberId) : null;
+            
+            return { user, leftMember, rightMember };
+        }
+        
+        function getAllTeamTree(userId, allUsers, level = 0) {
+            const team = getUserTeam(userId, allUsers);
+            const result = { user: team.user, children: [] };
+            
+            if (team.leftMember) {
+                result.children.push(getAllTeamTree(team.leftMember.id, allUsers, level + 1));
+            }
+            if (team.rightMember) {
+                result.children.push(getAllTeamTree(team.rightMember.id, allUsers, level + 1));
+            }
+            return result;
+        }
+        
+        // ==================== RENDERING ====================
+        let currentPage = 'login';
+        
+        function render() {
+            const root = document.getElementById('appRoot');
+            const currentUser = getCurrentUser();
+            
+            if (currentUser) {
+                renderDashboard(currentUser);
+            } else if (currentPage === 'login') {
+                renderLoginPage();
+            } else {
+                renderRegisterPage();
+            }
+        }
+        
+        function renderLoginPage() {
+            document.getElementById('appRoot').innerHTML = `
+                <div class="center-page">
+                    <div class="auth-card">
+                        <div class="company-header">
+                            <h3>🦅 Eagle Pakistan</h3>
+                            <p>Secure Member Portal</p>
+                        </div>
+                        <div class="form-container">
+                            <h2>🔐 Login</h2>
+                            <div id="loginError" class="error-msg"></div>
+                            <input type="email" id="loginEmail" placeholder="Email Address">
+                            <input type="password" id="loginPassword" placeholder="Password">
+                            <button onclick="handleLogin()">Login →</button>
+                            <div class="switch-link">
+                                <p>Don't have an account?</p>
+                                <a onclick="showRegisterPage()">📝 Register Now</a>
+                            </div>
+                            <div class="demo-hint" style="text-align:center; margin-top:15px; color:#777;">
+                                🔑 Demo: lagharihizbullah2@gmail.com / 123456
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderRegisterPage() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const sponsorLink = urlParams.get('ref') || '';
+            
+            document.getElementById('appRoot').innerHTML = `
+                <div class="center-page">
+                    <div class="auth-card">
+                        <div class="company-header">
+                            <h3>Company Account</h3>
+                            <p>Name: Hizbullah | Number: 0309-3103828</p>
+                        </div>
+                        <div class="form-container">
+                            <h2>🦅 Eagle Pakistan Registration</h2>
+                            <div class="fee-box">
+                                <p><b>💰 Joining Fee:</b> 550 PKR</p>
+                                <p><b>📱 EasyPaisa / JazzCash:</b> 0309-3103828</p>
+                                ${sponsorLink ? `<p><b>🎯 Sponsor Link:</b> ${sponsorLink}</p>` : ''}
+                            </div>
+                            <div id="registerMsg"></div>
+                            <input type="text" id="regName" placeholder="Full Name">
+                            <input type="email" id="regEmail" placeholder="Email Address">
+                            <input type="text" id="regPhone" placeholder="Phone Number">
+                            <select id="regAccountType">
+                                <option value="">Select Account Type</option>
+                                <option value="EasyPaisa">EasyPaisa</option>
+                                <option value="JazzCash">JazzCash</option>
+                            </select>
+                            <input type="text" id="regAccountName" placeholder="Account Holder Name">
+                            <input type="text" id="regAccountNumber" placeholder="Account Number">
+                            <input type="text" id="regTransactionId" placeholder="Transaction ID (550 PKR)">
+                            <input type="password" id="regPassword" placeholder="Create Password">
+                            <input type="password" id="regConfirmPassword" placeholder="Confirm Password">
+                            <button onclick="handleRegister('${sponsorLink}')">Register Account →</button>
+                            <div class="switch-link">
+                                <p>Already have an account?</p>
+                                <a onclick="showLoginPage()">🔑 Sign In Here</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderDashboard(user) {
+            const allUsers = getUsers();
+            const teamTree = getAllTeamTree(user.id, allUsers);
+            
+            document.getElementById('appRoot').innerHTML = `
+                <div class="dashboard-container">
+                    <div class="navbar">
+                        <button class="menu-btn" id="menuToggle">☰</button>
+                        <h3>🦅 Eagle Pakistan</h3>
+                    </div>
+                    <div class="sidebar" id="sidebar">
+                        <a id="homeLink">🏠 Dashboard</a>
+                        <a id="profileLink">👤 My Profile</a>
+                        <a id="membershipLink">🔗 My Membership Links</a>
+                        <a id="teamLink">🌳 My Team</a>
+                        <a id="withdrawLink">💰 Withdraw</a>
+                        <a id="passwordLink">🔐 Change Password</a>
+                        <a id="logoutLink">🚪 Logout</a>
+                    </div>
+                    <div class="overlay" id="overlay"></div>
+                    <div class="container" id="dynamicContent">
+                        ${getHomeContent(user)}
+                    </div>
+                </div>
+            `;
+            
+            attachDashboardEvents(user, allUsers, teamTree);
+        }
+        
+        function getHomeContent(user) {
+            return `
+                <div class="notice-board">
+                    <h3>📢 Important Notice</h3>
+                    <p>Eagle Pakistan ky bary main koe bhe issue ho ya help ki zarorat ho to is WhatsApp py rabta kran:</p>
+                    <p><strong>📱 WhatsApp:</strong> <a href="https://wa.me/923093103828" target="_blank">0309-3103828</a></p>
+                </div>
+                <div class="cards">
+                    <div class="dashboard-card"><h4>Total Earnings</h4><h2>Rs. ${user.totalEarnings.toLocaleString()}</h2></div>
+                    <div class="dashboard-card"><h4>Direct Commission</h4><h2>Rs. ${user.directCommission}</h2></div>
+                    <div class="dashboard-card"><h4>Pair Commission</h4><h2>Rs. ${user.pairCommission}</h2></div>
+                    <div class="dashboard-card"><h4>Withdrawn</h4><h2>Rs. ${user.withdrawnAmount}</h2></div>
+                </div>
+                <div class="links-section">
+                    <h3>🔗 Your Membership Links (Share to Earn)</h3>
+                    <div class="link-box">
+                        <input type="text" id="leftLinkInput" value="${window.location.origin}${window.location.pathname}?ref=${user.leftLink}" readonly>
+                        <button class="copy-btn" onclick="copyToClipboard('leftLinkInput')">📋 Copy Left Link</button>
+                        <span class="commission-badge">Direct Commission: Rs. 150</span>
+                    </div>
+                    <div class="link-box">
+                        <input type="text" id="rightLinkInput" value="${window.location.origin}${window.location.pathname}?ref=${user.rightLink}" readonly>
+                        <button class="copy-btn" onclick="copyToClipboard('rightLinkInput')">📋 Copy Right Link</button>
+                        <span class="commission-badge">Pair Commission: Rs. 50</span>
+                    </div>
+                    <p style="text-align:center; margin-top:15px; color:#666;">⚠️ Link tab tak active hai jab tak is link se koi member join nahi karta</p>
+                </div>
+            `;
+        }
+        
+        function getProfileContent(user) {
+            return `
+                <div class="profile-card">
+                    <h2 style="text-align:center;">👤 My Profile</h2>
+                    <div class="field"><label>Full Name</label><div class="view-box">${user.name}</div></div>
+                    <div class="field"><label>Email</label><div class="view-box">${user.email}</div></div>
+                    <div class="field"><label>Phone</label><div class="view-box">${user.phone || 'Not set'}</div></div>
+                    <div class="field"><label>Account Type</label><div class="view-box">${user.accountType}</div></div>
+                    <div class="field"><label>Account Name</label><div class="view-box">${user.accountName}</div></div>
+                    <div class="field"><label>Account Number</label><div class="view-box">${user.accountNumber}</div></div>
+                    <div class="field"><label>Member Since</label><div class="view-box">${new Date(user.registeredAt).toLocaleDateString()}</div></div>
+                </div>
+            `;
+        }
+        
+        function getMembershipContent(user) {
+            return `
+                <div class="links-section">
+                    <h3>🔗 Your Active Membership Links</h3>
+                    ${!user.leftMemberId ? `
+                        <div class="link-box">
+                            <input type="text" id="leftLinkInput" value="${window.location.origin}${window.location.pathname}?ref=${user.leftLink}" readonly>
+                            <button class="copy-btn" onclick="copyToClipboard('leftLinkInput')">📋 Copy Left Link</button>
+                            <span class="commission-badge">Direct Commission: Rs. 150</span>
+                        </div>
+                    ` : '<div class="link-box" style="background:#e8f5e9;"><span>✅ Left Link Used - Member Joined</span></div>'}
+                    
+                    ${!user.rightMemberId ? `
+                        <div class="link-box">
+                            <input type="text" id="rightLinkInput" value="${window.location.origin}${window.location.pathname}?ref=${user.rightLink}" readonly>
+                            <button class="copy-btn" onclick="copyToClipboard('rightLinkInput')">📋 Copy Right Link</button>
+                            <span class="commission-badge">Pair Commission: Rs. 50</span>
+                        </div>
+                    ` : '<div class="link-box" style="background:#e8f5e9;"><span>✅ Right Link Used - Member Joined</span></div>'}
+                    
+                    <div style="margin-top:20px; padding:15px; background:#f0f7f0; border-radius:12px;">
+                        <h4>📊 Commission Structure:</h4>
+                        <p>• Direct Commission: Rs. 150 per direct member</p>
+                        <p>• Pair Commission: Rs. 50 when both sides have at least one member</p>
+                        <p>• Link becomes inactive after member joins through it</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function getTeamContent(user, allUsers, teamTree) {
+            function renderTree(node, level = 0) {
+                if (!node.user) return '';
+                return `
+                    <div class="tree-node" style="margin-left: ${level * 20}px;">
+                        <strong>${node.user.name}</strong><br>
+                        <small>${node.user.email}</small><br>
+                        <small>📧 ${node.user.phone || 'No phone'}</small>
+                        <div class="member-links">
+                            <small>Left Link: ${node.user.leftLink}</small><br>
+                            <small>Right Link: ${node.user.rightLink}</small>
+                        </div>
+                        ${node.children.length ? `<div class="tree-children">${node.children.map(c => renderTree(c, level + 1)).join('')}</div>` : ''}
+                    </div>
+                `;
+            }
+            
+            return `
+                <div class="tree-wrapper">
+                    <h3 style="text-align:center; margin-bottom:20px;">🌳 My Team Tree</h3>
+                    ${renderTree(teamTree)}
+                    <div style="margin-top:30px; padding:15px; background:#e8f5e9; border-radius:12px;">
+                        <h4>📊 Team Statistics:</h4>
+                        <p>Total Direct Members: ${teamTree.children.length}</p>
+                        <p>Left Side: ${teamTree.user.leftMemberId ? '1 Member' : 'Empty'}</p>
+                        <p>Right Side: ${teamTree.user.rightMemberId ? '1 Member' : 'Empty'}</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function getWithdrawContent(user) {
+            return `
+                <div class="profile-card">
+                    <h2 style="text-align:center;">💰 Withdraw Earnings</h2>
+                    <div class="field"><label>Available Balance</label><div class="view-box">Rs. ${user.totalEarnings.toLocaleString()}</div></div>
+                    <div class="field"><label>Total Withdrawn</label><div class="view-box">Rs. ${user.withdrawnAmount.toLocaleString()}</div></div>
+                    <div class="notice-board" style="background:#ff9800; margin-top:20px;">
+                        <p>📢 Withdrawal Rules:<br>
+                        500 or less: 10% tax<br>
+                        1000 or less: 5% tax<br>
+                        Above 1000: No tax</p>
+                    </div>
+                    <div class="field"><label>Enter Amount (Rs)</label>
+                        <input type="number" id="withdrawAmount" placeholder="Enter amount to withdraw">
+                    </div>
+                    <div class="field"><label>Payment Method</label>
+                        <select id="withdrawMethod">
+                            <option>EasyPaisa</option>
+                            <option>JazzCash</option>
+                        </select>
+                    </div>
+                    <button onclick="processWithdraw()">🚀 Send Withdrawal Request</button>
+                    <p style="text-align:center; margin-top:10px; color:#666;">Amount will be sent to your registered account: ${user.accountNumber}</p>
+                </div>
+            `;
+        }
+        
+        function getPasswordContent() {
+            return `
+                <div class="profile-card">
+                    <h2 style="text-align:center;">🔐 Change Password</h2>
+                    <div id="passMsg"></div>
+                    <div class="field"><label>Current Password</label>
+                        <input type="password" id="currentPassword" placeholder="Enter current password">
+                    </div>
+                    <div class="field"><label>New Password</label>
+                        <input type="password" id="newPassword" placeholder="Enter new password (min 4 chars)">
+                    </div>
+                    <div class="field"><label>Confirm Password</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm new password">
+                    </div>
+                    <button onclick="changeUserPassword()">Update Password</button>
+                </div>
+            `;
+        }
+        
+        function attachDashboardEvents(user, allUsers, teamTree) {
+            setTimeout(() => {
+                const menuBtn = document.getElementById('menuToggle');
+                const sidebar = document.getElementById('sidebar');
+                const overlay = document.getElementById('overlay');
+                const content = document.getElementById('dynamicContent');
+                
+                function closeSidebar() {
+                    sidebar.classList.remove('active');
+                    overlay.classList.remove('active');
+                }
+                function openSidebar() {
+                    sidebar.classList.add('active');
+                    overlay.classList.add('active');
+                }
+                
+                if (menuBtn) menuBtn.onclick = () => sidebar.classList.contains('active') ? closeSidebar() : openSidebar();
+                if (overlay) overlay.onclick = closeSidebar;
+                
+                document.getElementById('homeLink').onclick = () => { content.innerHTML = getHomeContent(user); closeSidebar(); };
+                document.getElementById('profileLink').onclick = () => { content.innerHTML = getProfileContent(user); closeSidebar(); };
+                document.getElementById('membershipLink').onclick = () => { content.innerHTML = getMembershipContent(user); closeSidebar(); };
+                document.getElementById('teamLink').onclick = () => { content.innerHTML = getTeamContent(user, allUsers, teamTree); closeSidebar(); };
+                document.getElementById('withdrawLink').onclick = () => { content.innerHTML = getWithdrawContent(user); closeSidebar(); };
+                document.getElementById('passwordLink').onclick = () => { content.innerHTML = getPasswordContent(); closeSidebar(); };
+                document.getElementById('logoutLink').onclick = () => { closeSidebar(); logout(); };
+            }, 100);
+        }
+        
+        // ==================== GLOBAL FUNCTIONS ====================
+        window.handleLogin = function() {
+            const email = document.getElementById('loginEmail')?.value || '';
+            const password = document.getElementById('loginPassword')?.value || '';
+            const result = loginUser(email, password);
+            if (result.success) render();
+            else {
+                const errorDiv = document.getElementById('loginError');
+                if (errorDiv) { errorDiv.style.display = 'block'; errorDiv.innerHTML = '❌ ' + result.message; }
+            }
+        };
+        
+        window.handleRegister = function(sponsorLink) {
+            const name = document.getElementById('regName')?.value || '';
+            const email = document.getElementById('regEmail')?.value || '';
+            const phone = document.getElementById('regPhone')?.value || '';
+            const accountType = document.getElementById('regAccountType')?.value || '';
+            const accountName = document.getElementById('regAccountName')?.value || '';
+            const accountNumber = document.getElementById('regAccountNumber')?.value || '';
+            const transactionId = document.getElementById('regTransactionId')?.value || '';
+            const password = document.getElementById('regPassword')?.value || '';
+            const confirm = document.getElementById('regConfirmPassword')?.value || '';
+            
+            const msgDiv = document.getElementById('registerMsg');
+            function showMsg(msg, isError) {
+                msgDiv.innerHTML = `<div class="${isError ? 'error-msg' : 'success-msg'}">${msg}</div>`;
+                setTimeout(() => msgDiv.innerHTML = '', 2500);
+            }
+            
+            if (!name || !email || !phone || !accountType || !accountName || !accountNumber || !transactionId) {
+                showMsg('❌ Please fill all fields', true); return;
+            }
+            if (password.length < 4) { showMsg('❌ Password must be at least 4 characters', true); return; }
+            if (password !== confirm) { showMsg('❌ Passwords do not match', true); return; }
+            
+            const userData = { name, email, phone, password, accountType, accountName, accountNumber, transactionId };
+            const result = registerUser(userData, sponsorLink);
+            
+            if (result.success) {
+                showMsg('✅ Registration Successful! Redirecting to Login...', false);
+                setTimeout(() => showLoginPage(), 2000);
+            } else {
+                showMsg('❌ ' + result.message, true);
+            }
+        };
+        
+        window.processWithdraw = function() {
+            const user = getCurrentUser();
+            const amount = parseInt(document.getElementById('withdrawAmount')?.value);
+            if (!amount || amount <= 0) { alert('Please enter valid amount'); return; }
+            const result = withdrawRequest(user, amount);
+            alert(result.message);
+            if (result.success) render();
+        };
+        
+        window.changeUserPassword = function() {
+            const user = getCurrentUser();
+            const oldPass = document.getElementById('currentPassword')?.value;
+            const newPass = document.getElementById('newPassword')?.value;
+            const confirmPass = document.getElementById('confirmPassword')?.value;
+            
+            if (!oldPass || !newPass) { alert('Please fill all fields'); return; }
+            if (newPass.length < 4) { alert('New password must be at least 4 characters'); return; }
+            if (newPass !== confirmPass) { alert('New passwords do not match'); return; }
+            
+            const result = updatePassword(user, oldPass, newPass);
+            alert(result.message);
+            if (result.success) render();
+        };
+        
+        window.copyToClipboard = function(elementId) {
+            const input = document.getElementById(elementId);
+            if (input) { input.select(); document.execCommand('copy'); alert('✅ Link copied to clipboard!'); }
+        };
+        
+        window.showLoginPage = function() { currentPage = 'login'; render(); };
+        window.showRegisterPage = function() { currentPage = 'register'; render(); };
+        
+        initStorage();
+        if (getCurrentUser()) render();
+        else showLoginPage();
+    </script>
+</body>
+</html>
